@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GENERATOR WD FAILED</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #141414;
+      --panel2: #101010;
+      --lime: #eaff00;
+      --text: #f2f2f2;
+      --muted: #999999;
+      --border: #303030;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 30px 18px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      color: var(--lime);
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 7px;
+      letter-spacing: 3px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    /* JUDUL TEPAT DI TENGAH */
+    .section-title {
+      display: block;
+      width: 100%;
+      color: var(--lime);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 260px;
+      resize: vertical;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: var(--panel2);
+      color: var(--text);
+      font: 13px monospace;
+      line-height: 1.7;
+    }
+
+    textarea:focus {
+      border-color: var(--lime);
+    }
+
+    button {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid var(--lime);
+      border-radius: 9px;
+      padding: 13px 18px;
+      background: var(--lime);
+      color: #080808;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:hover {
+      background: #f5ff65;
+      transform: translateY(-1px);
+    }
+
+    .secondary {
+      background: transparent;
+      color: var(--lime);
+    }
+
+    .secondary:hover {
+      background: #202400;
+      color: var(--lime);
+    }
+
+    /* TOMBOL PROSES DAN LENYAP */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .actions button {
+      width: 100%;
+      min-height: 52px;
+    }
+
+    /* TOTAL DATA DAN NOMINAL */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel2);
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .stat strong {
+      color: var(--lime);
+      font-size: clamp(19px, 4vw, 25px);
+      overflow-wrap: anywhere;
+    }
+
+    /* TOMBOL COPY */
+    .copy-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .copy-actions button {
+      width: 100%;
+      min-height: 52px;
+    }
+
+    .status {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+
+      .copy-actions,
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <h1>🥶ORA SEPELE🥶</h1>
+      <p>🥶 A R A P 🥶</p>
+    </header>
+
+    <section class="panel">
+      <div class="section-title">🥶 LETAK SINI 🥶</div>
+
+      <textarea
+        id="inputData"
+        placeholder="Tempel data di sini..."
+      ></textarea>
+
+      <div class="actions">
+        <button id="processBtn">🥶 PROSES BOS 🥶</button>
+        <button id="clearBtn" class="secondary">🥶 LENYAP 🥶</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">🥶 HASILNYA BOS 🥶</div>
+
+      <div class="stats">
+        <div class="stat">
+          <small>TOTAL DATA</small>
+          <strong id="totalData">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>TOTAL NOMINAL</small>
+          <strong id="totalNominal">0</strong>
+        </div>
+      </div>
+
+      <div class="copy-actions">
+        <button id="copyNameIdBtn">
+          🥶 COPY NAMA REKENING + USER ID 🥶
+        </button>
+
+        <button id="copyNominalBtn" class="secondary">
+          🥶 COPY NOMINAL 🥶
+        </button>
+      </div>
+
+      <div class="status" id="statusMessage">
+        JANGAN RAGU JANGAN BIMBANG
+        CACING CACING NAGA NAGA
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
